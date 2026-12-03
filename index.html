@@ -6,527 +6,278 @@
 <title>Rio Stay — Gestão do seu imóvel no Rio de Janeiro</title>
 <meta name="description" content="Gestão completa de locação por temporada no Rio. Anúncio, precificação, limpeza, hóspede e repasse. Você recebe, a gente opera.">
 <meta property="og:title" content="Quanto o seu imóvel no Rio pode render?">
-<meta property="og:description" content="Gestão completa de temporada: 13 imóveis operados, 73% de ocupação média em novembro. Faça a conta do seu imóvel.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0E2A47">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E2A47'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23C8A96A' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<meta property="og:description" content="Gestão completa de temporada: 13 imóveis operados, 73% de ocupação média em novembro.">
+<meta name="theme-color" content="#01172E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#0E2A47; --navy-deep:#081C30; --navy-soft:#1B3D5F;
-  --gold:#C8A96A; --gold-light:#E0C894; --cream:#F5EFE6; --cream-dim:#EAE1D4;
-  --ink:#0E2A47; --muted:#5B6B7C; --line:rgba(14,42,71,.12);
-}
+:root{--navy:#01172E;--deep:#00101F;--gold:#C59048;--goldL:#E0C894;--goldP:#D8B77E;
+--cream:#F5EFE6;--creamD:#EBE2D3;--line2:#DDD0BB;--muted:#5A6B7B;--line:rgba(1,23,46,.14)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{
-  font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  background:var(--cream); color:var(--ink); line-height:1.55;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+background:var(--cream);color:var(--navy);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 22px}
-
-/* ---------- HERO ---------- */
-.hero{
-  position:relative; background:var(--navy); color:var(--cream);
-  padding:44px 0 54px; overflow:hidden;
-}
-.hero::before{
-  content:''; position:absolute; top:-160px; right:-130px;
-  width:420px; height:420px; border-radius:50%;
-  border:1px solid rgba(200,169,106,.28);
-}
-.hero::after{
-  content:''; position:absolute; top:-90px; right:-60px;
-  width:280px; height:280px; border-radius:50%;
-  border:1px solid rgba(200,169,106,.16);
-}
-.hero .glow{
-  position:absolute; bottom:-180px; left:-110px; width:360px; height:360px;
-  border-radius:50%; background:radial-gradient(circle,rgba(200,169,106,.16),transparent 68%);
-}
-.hero-inner{position:relative; z-index:2}
-
-.brand{display:flex;align-items:center;gap:11px;margin-bottom:38px}
-.brand .mark{
-  width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-family:Georgia,serif;font-size:19px;color:var(--gold);
-}
-.brand .name{font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.brand .name small{
-  display:block;font-size:9px;font-weight:400;letter-spacing:.22em;
-  color:rgba(245,239,230,.5);margin-top:1px;text-transform:uppercase;
-}
-
-.eyebrow{
-  display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:16px;
-  padding-bottom:6px;border-bottom:1px solid rgba(200,169,106,.35);
-}
-h1{
-  font-size:clamp(29px,8.4vw,38px); font-weight:600; line-height:1.14;
-  letter-spacing:-.02em; margin-bottom:18px;
-}
-h1 em{font-style:normal;color:var(--gold-light)}
-.hero p.sub{
-  font-size:15px; font-weight:300; line-height:1.65;
-  color:rgba(245,239,230,.82); max-width:420px; margin-bottom:30px;
-}
-
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  width:100%; padding:17px 20px; border:none; border-radius:9px;
-  font-family:inherit; font-size:15px; font-weight:600; letter-spacing:.01em;
-  cursor:pointer; text-decoration:none; transition:transform .18s,box-shadow .18s,opacity .18s;
-}
-.btn-gold{
-  background:linear-gradient(135deg,var(--gold-light),var(--gold));
-  color:var(--navy-deep); box-shadow:0 8px 26px rgba(200,169,106,.28);
-}
-.btn-gold:active{transform:scale(.985)}
-.btn-ghost{
-  background:transparent;color:var(--cream);border:1px solid rgba(245,239,230,.28);
-  margin-top:11px;font-weight:400;font-size:14px;
-}
-.hero .micro{
-  font-size:11.5px;color:rgba(245,239,230,.5);text-align:center;
-  margin-top:14px;letter-spacing:.02em;
-}
-
-/* ---------- PROVA ---------- */
-.proof{
-  background:var(--navy-deep); color:var(--cream);
-  padding:30px 0 34px; border-top:1px solid rgba(200,169,106,.14);
-}
-.proof-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
-.proof-item{padding:6px 2px;position:relative}
-.proof-item + .proof-item::before{
-  content:'';position:absolute;left:0;top:14%;height:72%;width:1px;
-  background:rgba(245,239,230,.13);
-}
-.proof-num{
-  font-size:25px;font-weight:600;color:var(--gold-light);
-  letter-spacing:-.02em;line-height:1.1;display:block;
-}
-.proof-label{
-  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(245,239,230,.52);margin-top:6px;display:block;line-height:1.35;
-}
-.proof-note{
-  font-size:9.5px;color:rgba(245,239,230,.32);text-align:center;
-  margin-top:18px;letter-spacing:.02em;
-}
-
-/* ---------- SEÇÕES ---------- */
-section{padding:54px 0}
-section.tight{padding:44px 0}
-.kicker{
-  font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:13px;
-}
-h2{
-  font-size:clamp(23px,6.4vw,28px);font-weight:600;line-height:1.2;
-  letter-spacing:-.015em;margin-bottom:15px;
-}
-.lead{font-size:14.5px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:26px}
-
-/* cartões de insight */
-.card{
-  background:#fff;border-radius:12px;padding:22px 21px;margin-bottom:13px;
-  border:1px solid var(--line);box-shadow:0 2px 14px rgba(14,42,71,.045);
-}
-.card .num{
-  font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--gold);
-  margin-bottom:9px;display:block;
-}
-.card h3{font-size:16px;font-weight:600;line-height:1.35;margin-bottom:8px;letter-spacing:-.01em}
-.card p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.65}
-.card .stat{
-  display:inline-block;margin-top:13px;padding:5px 11px;border-radius:5px;
-  background:var(--cream-dim);font-size:11.5px;font-weight:500;color:var(--navy);
-}
-
-/* incluído */
-.incl{background:var(--navy);color:var(--cream);padding:52px 0}
+.hero{position:relative;background:var(--navy);color:var(--cream);padding:38px 0 0;overflow:hidden}
+.arcbg{position:absolute;top:-56px;right:-140px;width:400px;opacity:.26;pointer-events:none}
+.arcbg svg{width:100%;height:auto;display:block}
+.hi{position:relative;z-index:3}
+.logot{display:block;width:126px;margin:0 0 30px}
+.logot svg{width:100%;height:auto;display:block}
+.sky{position:relative;width:118%;margin:34px 0 0 -9%;opacity:.15;pointer-events:none;z-index:1}
+.sky svg{width:100%;height:auto;display:block}
+.eb{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+color:var(--goldP);margin-bottom:15px}
+h1{font-size:clamp(29px,8.4vw,38px);font-weight:600;line-height:1.14;letter-spacing:-.02em;margin-bottom:17px}
+h1 em{font-style:normal;color:var(--goldL)}
+.sub{font-size:14.5px;font-weight:300;line-height:1.65;color:rgba(245,239,230,.78);max-width:420px;margin-bottom:28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:17px 20px;
+border:none;border-radius:2px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+text-decoration:none;transition:transform .18s}
+.btn:active{transform:scale(.985)}
+.bg{background:var(--gold);color:#fff;box-shadow:0 8px 26px rgba(197,144,72,.26)}
+.bgh{background:transparent;color:var(--cream);border:1px solid rgba(245,239,230,.26);
+margin-top:10px;font-weight:400;font-size:13.5px}
+.micro{font-size:11px;color:rgba(245,239,230,.45);text-align:center;margin:13px 0 30px;letter-spacing:.03em}
+.proof{background:var(--deep);color:var(--cream);padding:28px 0 30px;border-top:1px solid rgba(197,144,72,.24)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.pitem{padding:4px 2px;position:relative}
+.pitem+.pitem:before{content:'';position:absolute;left:0;top:16%;height:68%;width:1px;background:rgba(197,144,72,.3)}
+.pnum{font-size:24px;font-weight:600;color:var(--goldL);letter-spacing:-.02em;line-height:1.1;display:block}
+.plab{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(245,239,230,.48);
+margin-top:6px;display:block;line-height:1.4}
+.pnote{font-size:9px;color:rgba(245,239,230,.28);text-align:center;margin-top:16px;letter-spacing:.05em}
+section{padding:50px 0}
+.tight{padding:40px 0}
+.divarc{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 30px;max-width:190px;opacity:.8}
+.divarc span{height:1px;background:var(--line2);flex:1}
+.divarc div{width:54px}
+.divarc svg{width:100%;height:auto;display:block}
+.kk{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h2{font-size:clamp(22px,6.2vw,27px);font-weight:600;line-height:1.2;letter-spacing:-.015em;margin-bottom:14px}
+.lead{font-size:14px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.card{background:#fff;border-radius:2px;padding:21px 20px;margin-bottom:11px;
+border:1px solid var(--line);border-left:2px solid var(--gold)}
+.card .n{font-size:9.5px;font-weight:700;letter-spacing:.2em;color:var(--gold);margin-bottom:8px;display:block}
+.card h3{font-size:15.5px;font-weight:600;line-height:1.38;margin-bottom:8px;letter-spacing:-.01em}
+.card p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.65}
+.card .st{display:inline-block;margin-top:12px;padding:4px 10px;background:var(--creamD);
+font-size:11px;font-weight:500;color:var(--navy)}
+.incl{position:relative;background:var(--navy);color:var(--cream);padding:50px 0 46px;overflow:hidden}
+.incl .arcbg{top:auto;bottom:-40px;left:-150px;right:auto;opacity:.16}
+.incl .in{position:relative;z-index:2}
 .incl h2{color:var(--cream)}
-.incl .lead{color:rgba(245,239,230,.7)}
-.incl-list{list-style:none}
-.incl-list li{
-  display:flex;gap:14px;padding:15px 0;
-  border-bottom:1px solid rgba(245,239,230,.11);font-size:14px;font-weight:300;
-  color:rgba(245,239,230,.9);line-height:1.55;
-}
-.incl-list li:last-child{border-bottom:none}
-.incl-list .tick{
-  flex:0 0 19px;height:19px;border-radius:50%;border:1px solid var(--gold);
-  display:flex;align-items:center;justify-content:center;
-  margin-top:2px;color:var(--gold);font-size:10.5px;
-}
-.incl-list strong{font-weight:600;color:var(--cream)}
-
-/* três perguntas */
-.q{
-  border-left:2px solid var(--gold);padding:2px 0 2px 17px;margin-bottom:24px;
-}
-.q .qn{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700;display:block;margin-bottom:6px}
-.q h3{font-size:15.5px;font-weight:600;line-height:1.4;margin-bottom:6px}
-.q p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.6}
-
-/* ---------- FORM ---------- */
-.formula{
-  background:#fff;border-radius:14px;padding:28px 22px;border:1px solid var(--line);
-  box-shadow:0 10px 40px rgba(14,42,71,.07);
-}
-.formula h2{font-size:21px;margin-bottom:7px}
-.formula .lead{font-size:13.5px;margin-bottom:22px}
-
-.progress{display:flex;gap:5px;margin-bottom:22px}
-.progress span{
-  height:2.5px;flex:1;background:var(--line);border-radius:2px;transition:background .3s;
-}
-.progress span.on{background:var(--gold)}
-
+.incl .lead{color:rgba(245,239,230,.66)}
+.ilist{list-style:none}
+.ilist li{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid rgba(197,144,72,.2);
+font-size:13.5px;font-weight:300;color:rgba(245,239,230,.88);line-height:1.55}
+.ilist li:last-child{border-bottom:none}
+.tk{flex:0 0 17px;height:17px;border:1px solid var(--gold);display:flex;align-items:center;
+justify-content:center;margin-top:2px;color:var(--gold);font-size:9.5px}
+.ilist strong{font-weight:600;color:var(--cream)}
+.q{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin-bottom:22px}
+.q .qn{font-size:9.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;display:block;margin-bottom:5px}
+.q h3{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:5px}
+.q p{font-size:12.5px;font-weight:300;color:var(--muted);line-height:1.6}
+.fsec{background:var(--creamD);padding:44px 0 52px}
+.form{background:#fff;border-radius:2px;padding:26px 21px;border:1px solid var(--line);border-top:2px solid var(--gold)}
+.form h2{font-size:20px;margin-bottom:6px}
+.form .lead{font-size:13px;margin-bottom:20px}
+.prog{display:flex;gap:4px;margin-bottom:20px}
+.prog span{height:2px;flex:1;background:var(--line2);transition:background .3s}
+.prog span.on{background:var(--gold)}
 .step{display:none}
-.step.on{display:block;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-.label{
-  font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:12px;display:block;
-}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.step.on{display:block;animation:fd .3s ease}
+@keyframes fd{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.lab{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+margin-bottom:11px;display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .opts.one{grid-template-columns:1fr}
-.opt{
-  padding:13px 12px;border:1px solid var(--line);border-radius:8px;background:var(--cream);
-  font-family:inherit;font-size:13.5px;font-weight:400;color:var(--ink);
-  cursor:pointer;text-align:left;transition:all .15s;line-height:1.3;
-}
-.opt:active{transform:scale(.98)}
-.opt.sel{
-  background:var(--navy);color:var(--cream);border-color:var(--navy);
-  font-weight:500;box-shadow:0 4px 14px rgba(14,42,71,.2);
-}
-.nav-row{display:flex;gap:9px;margin-top:20px}
-.back{
-  flex:0 0 44px;background:var(--cream-dim);border:none;border-radius:8px;
-  font-family:inherit;font-size:16px;color:var(--muted);cursor:pointer;
-}
-.next{flex:1}
-
-.final-note{
-  font-size:11.5px;color:var(--muted);text-align:center;margin-top:15px;line-height:1.5;
-}
-.recap{
-  background:var(--cream);border-radius:8px;padding:14px 15px;margin-top:16px;
-  font-size:12.5px;color:var(--muted);line-height:1.6;border:1px solid var(--line);
-}
-.recap b{color:var(--ink);font-weight:600}
-
-/* ---------- FOOTER ---------- */
-footer{
-  background:var(--navy-deep);color:rgba(245,239,230,.6);
-  padding:34px 0 40px;font-size:11.5px;line-height:1.75;text-align:center;
-}
-footer .fmark{font-size:13px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:14px}
-footer a{color:rgba(245,239,230,.75);text-decoration:none}
-.disclaimer{
-  margin-top:18px;padding-top:16px;border-top:1px solid rgba(245,239,230,.1);
-  font-size:10px;color:rgba(245,239,230,.38);line-height:1.6;text-align:left;
-}
+.opt{padding:13px 12px;border:1px solid var(--line2);border-radius:2px;background:var(--cream);
+font-family:inherit;font-size:13px;color:var(--navy);cursor:pointer;text-align:left;transition:all .15s;line-height:1.3}
+.opt.sel{background:var(--navy);color:var(--cream);border-color:var(--navy);font-weight:500}
+.navr{display:flex;gap:8px;margin-top:18px}
+.back{flex:0 0 42px;background:var(--creamD);border:1px solid var(--line2);border-radius:2px;
+font-family:inherit;font-size:15px;color:var(--muted);cursor:pointer}
+.nx{flex:1}
+.fnote{font-size:11px;color:var(--muted);text-align:center;margin-top:13px;line-height:1.55}
+.recap{background:var(--cream);padding:13px 14px;margin-top:14px;font-size:12px;color:var(--muted);
+line-height:1.6;border-left:2px solid var(--gold)}
+.recap b{color:var(--navy);font-weight:600}
+footer{background:var(--cream);color:var(--muted);padding:38px 0 34px;text-align:center;border-top:1px solid var(--line2)}
+.fb{font-size:13px;letter-spacing:.3em;font-weight:600;text-transform:uppercase;margin-bottom:14px}
+.fb i{font-style:normal;color:var(--navy)}
+.fb b{color:var(--gold);font-weight:600}
+footer .fw{font-size:11px;line-height:1.8}
+footer a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.disc{margin-top:20px;padding-top:16px;border-top:1px solid var(--line2);
+font-size:9.5px;color:#8B8578;line-height:1.65;text-align:left}
 </style>
 </head>
 <body>
 
-<!-- ========== HERO ========== -->
 <header class="hero">
-  <div class="glow"></div>
-  <div class="wrap hero-inner">
-    <div class="brand">
-      <div class="mark">R</div>
-      <div class="name">Rio Stay<small>Gestão de temporada</small></div>
-    </div>
-
-    <span class="eyebrow">Rio de Janeiro</span>
-    <h1>Quanto o seu imóvel<br>no Rio pode <em>render</em>?</h1>
-    <p class="sub">
-      A gente cuida de tudo: anúncio, preço, limpeza, hóspede e repasse.
-      Você recebe. A gente opera.
-    </p>
-
-    <a href="#conta" class="btn btn-gold">Fazer a conta do meu imóvel</a>
-    <a href="#o-que-muda" class="btn btn-ghost">Entender como funciona</a>
-    <p class="micro">Leva 40 segundos · sem cadastro</p>
-  </div>
+<div class="arcbg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#D8B77E"/></svg></div>
+<div class="wrap hi">
+<a class="logot" href="#conta"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" aria-label="Rio Stay"><path d="M246 234C249 234 256 231 262 229C287 222 309 221 321 228C323 229 323 229 321 228C305 224 289 225 265 231C259 233 251 235 247 235C240 236 240 236 246 234ZM210 230C203 229 197 227 181 220C147 206 123 207 90 222C83 226 77 229 77 229C75 227 103 213 113 210C119 209 121 208 122 206C123 204 124 203 125 203C127 203 127 202 127 191C127 164 126 163 119 163C117 163 116 162 115 161C113 158 112 157 109 157C107 157 104 154 104 152C105 151 108 151 113 151C126 151 130 149 131 144C132 136 138 136 139 144C140 149 145 151 159 151C169 152 168 155 159 157C158 158 156 159 155 160C154 162 153 163 150 163C144 164 144 162 144 184C143 203 143 203 145 203C147 203 148 204 149 206C149 207 151 208 152 208C156 208 170 212 187 219C218 231 226 231 257 222C285 213 302 212 322 221C327 223 326 223 319 221C301 215 283 216 259 224C235 232 224 233 210 230ZM192 217C186 216 186 216 186 175C186 135 186 135 193 131C199 126 199 126 206 130C212 135 212 134 212 143C212 145 214 146 218 148C223 151 223 151 223 185C223 214 223 218 221 218C220 218 220 214 220 187C220 170 220 155 220 154C220 153 218 151 215 150C210 147 210 147 210 141C210 136 210 136 205 132C200 129 200 129 199 174C199 209 199 219 198 219C197 219 194 218 192 217ZM319 216C311 211 305 204 298 191C286 168 280 166 270 183C261 200 253 208 240 213C224 220 224 220 224 195C224 183 224 173 225 173C233 173 234 176 234 194C234 215 233 213 244 208C252 204 260 196 267 184C280 162 287 163 300 189C306 201 311 207 321 213C329 218 328 220 319 216ZM178 213C170 210 170 155 178 150C181 148 184 146 184 146C185 146 185 162 185 180C185 199 185 215 184 215C184 215 181 214 178 213ZM209 208C200 203 201 201 210 206C217 209 220 211 217 211C216 211 213 209 209 208ZM146 206C146 205 141 205 136 205C128 205 125 205 125 206C125 207 128 207 135 207C141 207 146 206 146 206ZM141 196C141 184 138 185 137 198C136 200 136 198 136 193C136 183 134 182 134 192C133 198 133 198 133 191C133 178 130 179 130 192C130 203 130 203 136 203C141 203 141 203 141 196ZM209 199C206 197 203 195 203 194C203 193 206 194 210 197C217 200 220 202 217 202C216 202 213 200 209 199ZM209 190C206 188 203 186 203 185C203 184 216 190 217 192C219 194 216 193 209 190ZM142 171C142 163 142 158 143 159C143 163 152 162 154 158C155 156 156 155 158 155C159 155 161 155 162 154C163 153 161 153 156 153C148 153 138 151 137 150C136 149 136 149 137 149C138 149 137 142 136 141C134 139 133 142 133 147C133 151 128 153 114 153C109 153 107 153 108 154C109 155 111 155 112 155C114 155 115 156 116 158C117 161 118 161 123 161C128 161 133 165 129 167C126 168 129 178 135 182C142 187 142 188 142 171ZM209 181C205 178 199 173 204 175C208 177 217 182 217 183C219 185 216 184 209 181ZM132 174C131 171 130 168 130 168C130 168 132 170 133 173C137 180 136 181 132 174ZM210 172C201 167 201 165 210 169C214 171 217 173 217 174C219 176 216 176 210 172ZM210 163C206 161 203 159 203 158C203 157 216 163 217 165C219 167 216 167 210 163ZM210 154C206 152 203 150 203 149C203 148 216 154 217 156C219 158 216 158 210 154Z" fill="#F5EFE6"/><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#E0C894"/><path d="M152 277C139 274 135 256 146 248C153 243 162 243 168 250C179 262 168 281 152 277ZM82 261C82 245 82 245 91 245C105 246 112 259 100 263C99 263 100 266 103 270C108 277 108 277 104 277C102 277 101 276 98 271C91 261 87 261 87 271C87 277 87 277 84 277C82 277 82 277 82 261ZM120 261C120 245 120 245 122 245C125 245 125 245 125 261C125 277 125 277 122 277C120 277 120 277 120 261ZM164 269C170 263 167 251 158 249C149 248 142 258 147 267C150 274 159 275 164 269ZM99 259C103 255 99 250 92 250C87 250 87 250 87 255C87 260 87 260 92 260C95 260 98 259 99 259Z" fill="#F5EFE6"/><path d="M198 275C193 271 196 268 202 271C206 274 210 273 212 270C214 267 212 265 206 263C194 259 193 248 204 245C210 243 219 247 216 250C215 252 214 252 211 250C207 248 202 249 202 253C202 256 203 256 208 258C215 261 218 264 218 268C218 276 206 280 198 275ZM238 264C238 250 238 250 234 250C229 250 229 250 229 248C229 245 229 245 241 245C253 245 253 245 253 248C253 250 253 250 248 250C243 250 243 250 243 264C243 277 243 277 240 277C238 277 238 277 238 264ZM260 276C260 275 263 268 266 260C275 239 275 239 287 267C291 277 291 277 288 277C286 277 285 276 284 273C282 269 282 269 275 269C268 269 268 269 266 273C265 277 260 279 260 276ZM308 276C307 276 307 273 307 269C307 263 307 262 302 254C295 245 295 245 299 245C301 245 302 246 306 251C310 259 310 259 315 251C318 246 320 245 322 245C325 245 325 245 318 255C313 263 313 263 313 270C313 277 311 279 308 276ZM280 263C275 252 275 251 272 258C271 261 270 264 270 264C270 265 272 265 275 265C280 265 280 265 280 263Z" fill="#E0C894"/></svg></a>
+<span class="eb">Rio de Janeiro</span>
+<h1>Quanto o seu imóvel<br>no Rio pode <em>render</em>?</h1>
+<p class="sub">A gente cuida de tudo: anúncio, preço, limpeza, hóspede e repasse. Você recebe. A gente opera.</p>
+<a href="#conta" class="btn bg">Fazer a conta do meu imóvel</a>
+<a href="#o-que-muda" class="btn bgh">Entender como funciona</a>
+<p class="micro">Leva 40 segundos · sem cadastro</p>
+</div>
+<div class="sky"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="M246 234C249 234 256 231 262 229C287 222 309 221 321 228C323 229 323 229 321 228C305 224 289 225 265 231C259 233 251 235 247 235C240 236 240 236 246 234ZM210 230C203 229 197 227 181 220C147 206 123 207 90 222C83 226 77 229 77 229C75 227 103 213 113 210C119 209 121 208 122 206C123 204 124 203 125 203C127 203 127 202 127 191C127 164 126 163 119 163C117 163 116 162 115 161C113 158 112 157 109 157C107 157 104 154 104 152C105 151 108 151 113 151C126 151 130 149 131 144C132 136 138 136 139 144C140 149 145 151 159 151C169 152 168 155 159 157C158 158 156 159 155 160C154 162 153 163 150 163C144 164 144 162 144 184C143 203 143 203 145 203C147 203 148 204 149 206C149 207 151 208 152 208C156 208 170 212 187 219C218 231 226 231 257 222C285 213 302 212 322 221C327 223 326 223 319 221C301 215 283 216 259 224C235 232 224 233 210 230ZM192 217C186 216 186 216 186 175C186 135 186 135 193 131C199 126 199 126 206 130C212 135 212 134 212 143C212 145 214 146 218 148C223 151 223 151 223 185C223 214 223 218 221 218C220 218 220 214 220 187C220 170 220 155 220 154C220 153 218 151 215 150C210 147 210 147 210 141C210 136 210 136 205 132C200 129 200 129 199 174C199 209 199 219 198 219C197 219 194 218 192 217ZM319 216C311 211 305 204 298 191C286 168 280 166 270 183C261 200 253 208 240 213C224 220 224 220 224 195C224 183 224 173 225 173C233 173 234 176 234 194C234 215 233 213 244 208C252 204 260 196 267 184C280 162 287 163 300 189C306 201 311 207 321 213C329 218 328 220 319 216ZM178 213C170 210 170 155 178 150C181 148 184 146 184 146C185 146 185 162 185 180C185 199 185 215 184 215C184 215 181 214 178 213ZM209 208C200 203 201 201 210 206C217 209 220 211 217 211C216 211 213 209 209 208ZM146 206C146 205 141 205 136 205C128 205 125 205 125 206C125 207 128 207 135 207C141 207 146 206 146 206ZM141 196C141 184 138 185 137 198C136 200 136 198 136 193C136 183 134 182 134 192C133 198 133 198 133 191C133 178 130 179 130 192C130 203 130 203 136 203C141 203 141 203 141 196ZM209 199C206 197 203 195 203 194C203 193 206 194 210 197C217 200 220 202 217 202C216 202 213 200 209 199ZM209 190C206 188 203 186 203 185C203 184 216 190 217 192C219 194 216 193 209 190ZM142 171C142 163 142 158 143 159C143 163 152 162 154 158C155 156 156 155 158 155C159 155 161 155 162 154C163 153 161 153 156 153C148 153 138 151 137 150C136 149 136 149 137 149C138 149 137 142 136 141C134 139 133 142 133 147C133 151 128 153 114 153C109 153 107 153 108 154C109 155 111 155 112 155C114 155 115 156 116 158C117 161 118 161 123 161C128 161 133 165 129 167C126 168 129 178 135 182C142 187 142 188 142 171ZM209 181C205 178 199 173 204 175C208 177 217 182 217 183C219 185 216 184 209 181ZM132 174C131 171 130 168 130 168C130 168 132 170 133 173C137 180 136 181 132 174ZM210 172C201 167 201 165 210 169C214 171 217 173 217 174C219 176 216 176 210 172ZM210 163C206 161 203 159 203 158C203 157 216 163 217 165C219 167 216 167 210 163ZM210 154C206 152 203 150 203 149C203 148 216 154 217 156C219 158 216 158 210 154Z" fill="#F5EFE6"/><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#E0C894"/></svg></div>
 </header>
 
-<!-- ========== PROVA ========== -->
-<div class="proof">
-  <div class="wrap">
-    <div class="proof-grid">
-      <div class="proof-item">
-        <span class="proof-num">13</span>
-        <span class="proof-label">Imóveis<br>operados</span>
-      </div>
-      <div class="proof-item">
-        <span class="proof-num">73%</span>
-        <span class="proof-label">Ocupação<br>média</span>
-      </div>
-      <div class="proof-item">
-        <span class="proof-num">R$141<span style="font-size:15px">mil</span></span>
-        <span class="proof-label">Em reservas<br>em novembro</span>
-      </div>
-    </div>
-    <p class="proof-note">13 unidades operadas · novembro/2026 · Ayrton PMS</p>
-  </div>
+<div class="proof"><div class="wrap">
+<div class="pgrid">
+<div class="pitem"><span class="pnum">13</span><span class="plab">Imóveis<br>operados</span></div>
+<div class="pitem"><span class="pnum">73%</span><span class="plab">Ocupação<br>média</span></div>
+<div class="pitem"><span class="pnum">R$141<span style="font-size:14px">mil</span></span><span class="plab">Em reservas<br>em novembro</span></div>
 </div>
+<p class="pnote">13 unidades operadas · novembro/2026 · Ayrton PMS</p>
+</div></div>
 
-<!-- ========== O QUE MUDA ========== -->
-<section id="o-que-muda">
-  <div class="wrap">
-    <span class="kicker">O que muda</span>
-    <h2>Três coisas que a maioria<br>descobre tarde</h2>
-    <p class="lead">
-      Tudo aqui veio dos números reais da nossa carteira, não de estimativa de mercado.
-    </p>
+<section id="o-que-muda"><div class="wrap">
+<div class="divarc"><span></span><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#C59048"/></svg></div><span></span></div>
+<span class="kk">O que muda</span>
+<h2>Três coisas que a maioria<br>descobre tarde</h2>
+<p class="lead">Tudo aqui veio dos números reais da nossa carteira, não de estimativa de mercado.</p>
 
-    <div class="card">
-      <span class="num">01</span>
-      <h3>Não existe "melhor diária".<br>Existe a certa para o seu imóvel.</h3>
-      <p>
-        Dois imóveis nossos fecharam novembro com 93% de ocupação. Um com diária de
-        R$ 290, outro com R$ 759. Os dois estavam certos — porque os produtos são diferentes.
-        Aplicar a diária do vizinho no seu imóvel é o erro mais comum.
-      </p>
-      <span class="stat">Mesma ocupação · diárias 2,6× diferentes</span>
-    </div>
+<div class="card"><span class="n">01</span>
+<h3>Não existe "melhor diária".<br>Existe a certa para o seu imóvel.</h3>
+<p>Dois imóveis nossos fecharam novembro com 93% de ocupação. Um com diária de R$ 290, outro com R$ 759. Os dois estavam certos — porque os produtos são diferentes. Aplicar a diária do vizinho no seu imóvel é o erro mais comum.</p>
+<span class="st">Mesma ocupação · diárias 2,6× diferentes</span></div>
 
-    <div class="card">
-      <span class="num">02</span>
-      <h3>Ocupação alta não é<br>o mesmo que receita alta.</h3>
-      <p>
-        Um imóvel 100% ocupado a R$ 180 pode render menos, depois de limpeza e lavanderia,
-        que o mesmo imóvel a 70% com R$ 340. Cada troca de hóspede custa.
-        Precificar é decidir quantas trocas você aguenta no ano.
-      </p>
-      <span class="stat">R$ 170 por troca de hóspede</span>
-    </div>
+<div class="card"><span class="n">02</span>
+<h3>Ocupação alta não é<br>o mesmo que receita alta.</h3>
+<p>Um imóvel 100% ocupado a R$ 180 pode render menos, depois de limpeza e lavanderia, que o mesmo imóvel a 70% com R$ 340. Cada troca de hóspede custa. Precificar é decidir quantas trocas você aguenta no ano.</p>
+<span class="st">R$ 170 por troca de hóspede</span></div>
 
-    <div class="card">
-      <span class="num">03</span>
-      <h3>A taxa da plataforma<br>sai do seu bolso.</h3>
-      <p>
-        Desde setembro de 2026 o Airbnb aplica 16% ao anfitrião no Brasil.
-        É o dobro do que muita gente calculou na planilha. E ela incide
-        antes de qualquer outra conta.
-      </p>
-      <span class="stat">16% · desde 15/09/2026</span>
-    </div>
-  </div>
-</section>
+<div class="card"><span class="n">03</span>
+<h3>A taxa da plataforma<br>sai do seu bolso.</h3>
+<p>Desde setembro de 2026 o Airbnb aplica 16% ao anfitrião no Brasil. É o dobro do que muita gente calculou na planilha. E ela incide antes de qualquer outra conta.</p>
+<span class="st">16% · desde 15/09/2026</span></div>
+</div></section>
 
-<!-- ========== INCLUÍDO ========== -->
 <section class="incl">
-  <div class="wrap">
-    <span class="kicker">O que está incluído</span>
-    <h2>Você não fala com o hóspede.<br>Nunca.</h2>
-    <p class="lead">É isso que significa "a gente opera".</p>
+<div class="arcbg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#E0C894"/></svg></div>
+<div class="wrap in">
+<span class="kk">O que está incluído</span>
+<h2>Você não fala com o hóspede.<br>Nunca.</h2>
+<p class="lead">É isso que significa "a gente opera".</p>
+<ul class="ilist">
+<li><span class="tk">✓</span><span><strong>Anúncio e fotos</strong> — criados, revisados e mantidos nos canais que fazem sentido para o seu imóvel.</span></li>
+<li><span class="tk">✓</span><span><strong>Precificação dinâmica</strong> — diária ajustada por data, evento e demanda, todos os dias.</span></li>
+<li><span class="tk">✓</span><span><strong>Hóspede do começo ao fim</strong> — mensagem, check-in, dúvida, problema no meio da estadia.</span></li>
+<li><span class="tk">✓</span><span><strong>Limpeza e enxoval</strong> — equipe própria, troca a cada saída, vistoria entre reservas.</span></li>
+<li><span class="tk">✓</span><span><strong>Manutenção</strong> — resolvida sem você precisar estar no Rio.</span></li>
+<li><span class="tk">✓</span><span><strong>Repasse e extrato</strong> — quanto entrou, quanto saiu, quanto é seu. Com número, não com resumo.</span></li>
+</ul>
+</div></section>
 
-    <ul class="incl-list">
-      <li><span class="tick">✓</span><span><strong>Anúncio e fotos</strong> — criados, revisados e mantidos nos canais que fazem sentido para o seu imóvel.</span></li>
-      <li><span class="tick">✓</span><span><strong>Precificação dinâmica</strong> — diária ajustada por data, evento e demanda, todos os dias.</span></li>
-      <li><span class="tick">✓</span><span><strong>Hóspede do começo ao fim</strong> — mensagem, check-in, dúvida, problema no meio da estadia.</span></li>
-      <li><span class="tick">✓</span><span><strong>Limpeza e enxoval</strong> — equipe própria, troca a cada saída, vistoria entre reservas.</span></li>
-      <li><span class="tick">✓</span><span><strong>Manutenção</strong> — resolvida sem você precisar estar no Rio.</span></li>
-      <li><span class="tick">✓</span><span><strong>Repasse e extrato</strong> — quanto entrou, quanto saiu, quanto é seu. Com número, não com resumo.</span></li>
-    </ul>
-  </div>
-</section>
+<section class="tight"><div class="wrap">
+<div class="divarc"><span></span><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#C59048"/></svg></div><span></span></div>
+<span class="kk">Antes de decidir</span>
+<h2>Três perguntas que você<br>deveria fazer a qualquer gestora</h2>
+<p class="lead">Inclusive a nós.</p>
 
-<!-- ========== TRÊS PERGUNTAS ========== -->
-<section class="tight">
-  <div class="wrap">
-    <span class="kicker">Antes de decidir</span>
-    <h2>Três perguntas que você<br>deveria fazer a qualquer gestora</h2>
-    <p class="lead">Inclusive a nós.</p>
+<div class="q"><span class="qn">PERGUNTA 01</span><h3>Quanto sobra, de verdade, no fim do mês?</h3>
+<p>Não é a diária média. É o que cai na sua conta depois da taxa da plataforma, da comissão, da limpeza e da lavanderia. Peça o número líquido por mês.</p></div>
 
-    <div class="q">
-      <span class="qn">PERGUNTA 01</span>
-      <h3>Quanto sobra, de verdade, no fim do mês?</h3>
-      <p>
-        Não é a diária média. É o que cai na sua conta depois da taxa da plataforma,
-        da comissão, da limpeza e da lavanderia. Peça o número líquido por mês.
-      </p>
-    </div>
+<div class="q"><span class="qn">PERGUNTA 02</span><h3>Quem resolve quando dá problema às 23h?</h3>
+<p>Ar-condicionado que para, chuveiro frio, hóspede que não acha a chave. Se a resposta for "o proprietário", a gestão não é completa.</p></div>
 
-    <div class="q">
-      <span class="qn">PERGUNTA 02</span>
-      <h3>Quem resolve quando dá problema às 23h?</h3>
-      <p>
-        Ar-condicionado que para, chuveiro frio, hóspede que não acha a chave.
-        Se a resposta for "o proprietário", a gestão não é completa.
-      </p>
-    </div>
+<div class="q"><span class="qn">PERGUNTA 03</span><h3>O contrato prende você por quanto tempo?</h3>
+<p>Fique atento a exclusividade longa e a multa alta. Uma boa gestão se sustenta pelo resultado, não pela cláusula.</p></div>
+</div></section>
 
-    <div class="q">
-      <span class="qn">PERGUNTA 03</span>
-      <h3>O contrato prende você por quanto tempo?</h3>
-      <p>
-        Fique atento a exclusividade longa e a multa alta. Uma boa gestão
-        se sustenta pelo resultado, não pela cláusula.
-      </p>
-    </div>
-  </div>
-</section>
+<section id="conta" class="fsec"><div class="wrap">
+<div class="form">
+<h2>A conta do seu imóvel</h2>
+<p class="lead">Três respostas. A gente abre a conversa já sabendo do seu caso.</p>
+<div class="prog"><span class="on"></span><span></span><span></span></div>
 
-<!-- ========== FORM ========== -->
-<section id="conta" style="background:var(--cream-dim);padding:46px 0 54px">
-  <div class="wrap">
-    <div class="formula">
-      <h2>A conta do seu imóvel</h2>
-      <p class="lead">Três respostas. A gente abre a conversa já sabendo do seu caso.</p>
+<div class="step on" data-step="1">
+<span class="lab">Onde fica o imóvel?</span>
+<div class="opts" id="bairros">
+<button class="opt" data-v="Leblon">Leblon</button>
+<button class="opt" data-v="Ipanema">Ipanema</button>
+<button class="opt" data-v="Copacabana">Copacabana</button>
+<button class="opt" data-v="Flamengo">Flamengo</button>
+<button class="opt" data-v="Botafogo">Botafogo</button>
+<button class="opt" data-v="Catete / Laranjeiras">Catete / Laranjeiras</button>
+<button class="opt" data-v="Santa Teresa / Centro">Santa Teresa / Centro</button>
+<button class="opt" data-v="Barra / Recreio">Barra / Recreio</button>
+<button class="opt" data-v="Outro bairro" style="grid-column:1/-1">Outro bairro</button>
+</div></div>
 
-      <div class="progress">
-        <span class="on"></span><span></span><span></span>
-      </div>
+<div class="step" data-step="2">
+<span class="lab">Quantos quartos?</span>
+<div class="opts" id="quartos">
+<button class="opt" data-v="1 quarto (studio)">1 quarto</button>
+<button class="opt" data-v="2 quartos">2 quartos</button>
+<button class="opt" data-v="3 quartos">3 quartos</button>
+<button class="opt" data-v="4 quartos ou mais">4 ou mais</button>
+</div>
+<div class="navr"><button class="back" data-back>←</button></div></div>
 
-      <!-- PASSO 1 -->
-      <div class="step on" data-step="1">
-        <span class="label">Onde fica o imóvel?</span>
-        <div class="opts" id="bairros">
-          <button class="opt" data-v="Leblon">Leblon</button>
-          <button class="opt" data-v="Ipanema">Ipanema</button>
-          <button class="opt" data-v="Copacabana">Copacabana</button>
-          <button class="opt" data-v="Flamengo">Flamengo</button>
-          <button class="opt" data-v="Botafogo">Botafogo</button>
-          <button class="opt" data-v="Catete / Laranjeiras">Catete / Laranjeiras</button>
-          <button class="opt" data-v="Santa Teresa / Centro">Santa Teresa / Centro</button>
-          <button class="opt" data-v="Barra / Recreio">Barra / Recreio</button>
-          <button class="opt" data-v="Outro bairro" style="grid-column:1/-1">Outro bairro</button>
-        </div>
-      </div>
+<div class="step" data-step="3">
+<span class="lab">Hoje ele está...</span>
+<div class="opts one" id="situacao">
+<button class="opt" data-v="já alugo por temporada">Já alugo por temporada</button>
+<button class="opt" data-v="alugo por ano (contrato longo)">Alugo por ano</button>
+<button class="opt" data-v="está vazio">Está vazio</button>
+<button class="opt" data-v="estou comprando / vou comprar">Estou comprando</button>
+</div>
+<div class="navr"><button class="back" data-back>←</button></div></div>
 
-      <!-- PASSO 2 -->
-      <div class="step" data-step="2">
-        <span class="label">Quantos quartos?</span>
-        <div class="opts" id="quartos">
-          <button class="opt" data-v="1 quarto (studio)">1 quarto</button>
-          <button class="opt" data-v="2 quartos">2 quartos</button>
-          <button class="opt" data-v="3 quartos">3 quartos</button>
-          <button class="opt" data-v="4 quartos ou mais">4 ou mais</button>
-        </div>
-        <div class="nav-row"><button class="back" data-back>←</button></div>
-      </div>
+<div class="step" data-step="4">
+<span class="lab">Pronto</span>
+<div class="recap" id="recap"></div>
+<div class="navr"><button class="back" data-back>←</button>
+<a class="btn bg nx" id="send" href="#">Abrir no WhatsApp</a></div>
+<p class="fnote">Abre o WhatsApp da Rio Stay com sua resposta já escrita.<br>Você pode editar antes de enviar.</p>
+</div>
+</div></div></section>
 
-      <!-- PASSO 3 -->
-      <div class="step" data-step="3">
-        <span class="label">Hoje ele está...</span>
-        <div class="opts one" id="situacao">
-          <button class="opt" data-v="já alugo por temporada">Já alugo por temporada</button>
-          <button class="opt" data-v="alugo por ano (contrato longo)">Alugo por ano</button>
-          <button class="opt" data-v="está vazio">Está vazio</button>
-          <button class="opt" data-v="estou comprando / vou comprar">Estou comprando</button>
-        </div>
-        <div class="nav-row">
-          <button class="back" data-back>←</button>
-        </div>
-      </div>
-
-      <!-- PASSO FINAL -->
-      <div class="step" data-step="4">
-        <span class="label">Pronto</span>
-        <div class="recap" id="recap"></div>
-        <div class="nav-row">
-          <button class="back" data-back>←</button>
-          <a class="btn btn-gold next" id="send" href="#">Abrir no WhatsApp</a>
-        </div>
-        <p class="final-note">
-          Abre o WhatsApp da Rio Stay com sua resposta já escrita.<br>
-          Você pode editar antes de enviar.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== FOOTER ========== -->
-<footer>
-  <div class="wrap">
-    <div class="fmark">Rio Stay</div>
-    <p>
-      Gestão de locação por temporada · Rio de Janeiro<br>
-      Leblon · Ipanema · Copacabana · Flamengo · Catete · Santa Teresa
-    </p>
-    <p style="margin-top:12px">
-      <a id="wa-footer" href="#">Falar no WhatsApp</a>
-    </p>
-    <p class="disclaimer">
-      Os números de ocupação e receita apresentados se referem à carteira operada pela
-      Rio Stay em novembro de 2026 e não constituem previsão de resultado para outros
-      imóveis. Desempenho varia por localização, produto, sazonalidade e regulamento
-      do condomínio. Nenhuma garantia de receita é oferecida.
-    </p>
-  </div>
-</footer>
+<footer><div class="wrap fw">
+<div class="fb"><i>Rio</i> <b>Stay</b></div>
+<p>Gestão de locação por temporada · Rio de Janeiro<br>
+Leblon · Ipanema · Copacabana · Flamengo · Catete · Santa Teresa</p>
+<p style="margin-top:10px"><a id="wa-footer" href="#">Falar no WhatsApp</a></p>
+<p class="disc">Os números de ocupação e receita apresentados se referem à carteira operada pela Rio Stay em novembro de 2026 e não constituem previsão de resultado para outros imóveis. Desempenho varia por localização, produto, sazonalidade e regulamento do condomínio. Nenhuma garantia de receita é oferecida.</p>
+</div></footer>
 
 <script>
 (function(){
-  var FONE = '5521981040799';
-  var dados = { bairro:'', quartos:'', situacao:'' };
-  var atual = 1;
-  var passos = document.querySelectorAll('.step');
-  var barras = document.querySelectorAll('.progress span');
-
-  function ir(n){
-    atual = n;
-    passos.forEach(function(s, i){ s.classList.toggle('on', i === n - 1); });
-    barras.forEach(function(b, i){ b.classList.toggle('on', i < n - 1); });
-    if (n === 4) montar();
-    if (n > 1) {
-      var el = document.querySelector('.formula');
-      var y = el.getBoundingClientRect().top + window.pageYOffset - 16;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  }
-
-  function ligar(id, campo, proximo){
-    document.getElementById(id).addEventListener('click', function(e){
-      var b = e.target.closest('.opt');
-      if (!b) return;
-      this.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
-      b.classList.add('sel');
-      dados[campo] = b.dataset.v;
-      setTimeout(function(){ ir(proximo); }, 180);
-    });
-  }
-
-  ligar('bairros', 'bairro', 2);
-  ligar('quartos', 'quartos', 3);
-  ligar('situacao', 'situacao', 4);
-
-  document.querySelectorAll('[data-back]').forEach(function(b){
-    b.addEventListener('click', function(){ ir(atual - 1); });
-  });
-
-  function montar(){
-    var txt = 'Olá! Vi o site da Rio Stay e quero a conta do meu imóvel.\n\n'
-      + '· Bairro: ' + dados.bairro + '\n'
-      + '· Tipo: ' + dados.quartos + '\n'
-      + '· Situação: ' + dados.situacao + '\n\n'
-      + 'Pode me dizer quanto ele pode render por mês?';
-
-    document.getElementById('recap').innerHTML =
-      '<b>' + dados.bairro + '</b><br>' + dados.quartos + ' · ' + dados.situacao;
-
-    document.getElementById('send').href =
-      'https://wa.me/' + FONE + '?text=' + encodeURIComponent(txt);
-  }
-
-  document.getElementById('wa-footer').href =
-    'https://wa.me/' + FONE + '?text=' +
-    encodeURIComponent('Olá! Vi o site da Rio Stay e quero saber sobre gestão do meu imóvel.');
+var FONE='5521981040799',d={bairro:'',quartos:'',situacao:''},atual=1;
+var passos=document.querySelectorAll('.step'),barras=document.querySelectorAll('.prog span');
+function ir(n){atual=n;
+passos.forEach(function(s,i){s.classList.toggle('on',i===n-1)});
+barras.forEach(function(b,i){b.classList.toggle('on',i<n-1)});
+if(n===4)montar();
+if(n>1){var y=document.querySelector('.form').getBoundingClientRect().top+window.pageYOffset-16;
+window.scrollTo({top:y,behavior:'smooth'});}}
+function ligar(id,campo,prox){
+document.getElementById(id).addEventListener('click',function(e){
+var b=e.target.closest('.opt');if(!b)return;
+this.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});
+b.classList.add('sel');d[campo]=b.dataset.v;
+setTimeout(function(){ir(prox)},170);});}
+ligar('bairros','bairro',2);ligar('quartos','quartos',3);ligar('situacao','situacao',4);
+document.querySelectorAll('[data-back]').forEach(function(b){
+b.addEventListener('click',function(){ir(atual-1)});});
+function montar(){
+var txt='Olá! Vi o site da Rio Stay e quero a conta do meu imóvel.\n\n'
++'· Bairro: '+d.bairro+'\n· Tipo: '+d.quartos+'\n· Situação: '+d.situacao
++'\n\nPode me dizer quanto ele pode render por mês?';
+document.getElementById('recap').innerHTML='<b>'+d.bairro+'</b><br>'+d.quartos+' · '+d.situacao;
+document.getElementById('send').href='https://wa.me/'+FONE+'?text='+encodeURIComponent(txt);}
+document.getElementById('wa-footer').href='https://wa.me/'+FONE+'?text='+
+encodeURIComponent('Olá! Vi o site da Rio Stay e quero saber sobre gestão do meu imóvel.');
 })();
 </script>
 </body>
