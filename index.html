@@ -8,16 +8,17 @@
 <meta property="og:title" content="Quanto o seu imóvel no Rio pode render?">
 <meta property="og:description" content="Gestão completa de temporada: 13 imóveis operados, 73% de ocupação média em novembro. Faça a conta do seu imóvel.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0E2A47">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E2A47'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23C8A96A' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#01172E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0E2A47; --navy-deep:#081C30; --navy-soft:#1B3D5F;
-  --gold:#C8A96A; --gold-light:#E0C894; --cream:#F5EFE6; --cream-dim:#EAE1D4;
-  --ink:#0E2A47; --muted:#5B6B7C; --line:rgba(14,42,71,.12);
+  --navy:#01172E; --navy-deep:#00101F; --navy-soft:#0B2A4A;
+  --gold:#C59048; --gold-light:#E0C894; --gold-pale:#D8B77E;
+  --cream:#F5EFE6; --cream-dim:#EBE2D3; --cream-line:#DDD0BB;
+  --ink:#01172E; --muted:#5A6B7B; --line:rgba(1,23,46,.14);
+  --r:2px;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -31,223 +32,199 @@ body{
 /* ---------- HERO ---------- */
 .hero{
   position:relative; background:var(--navy); color:var(--cream);
-  padding:44px 0 54px; overflow:hidden;
+  padding:38px 0 0; overflow:hidden;
 }
-.hero::before{
-  content:''; position:absolute; top:-160px; right:-130px;
-  width:420px; height:420px; border-radius:50%;
-  border:1px solid rgba(200,169,106,.28);
+.hero .arcbg{
+  position:absolute; top:-46px; right:-140px; width:420px;
+  opacity:.30; pointer-events:none;
 }
-.hero::after{
-  content:''; position:absolute; top:-90px; right:-60px;
-  width:280px; height:280px; border-radius:50%;
-  border:1px solid rgba(200,169,106,.16);
+.hero-inner{position:relative; z-index:3}
+.hero .skyline{
+  position:relative; display:block; width:118%; margin:34px 0 0 -9%;
+  opacity:.13; pointer-events:none; z-index:1;
 }
-.hero .glow{
-  position:absolute; bottom:-180px; left:-110px; width:360px; height:360px;
-  border-radius:50%; background:radial-gradient(circle,rgba(200,169,106,.16),transparent 68%);
-}
-.hero-inner{position:relative; z-index:2}
 
-.brand{display:flex;align-items:center;gap:11px;margin-bottom:38px}
-.brand .mark{
-  width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-family:Georgia,serif;font-size:19px;color:var(--gold);
-}
-.brand .name{font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.brand .name small{
-  display:block;font-size:9px;font-weight:400;letter-spacing:.22em;
-  color:rgba(245,239,230,.5);margin-top:1px;text-transform:uppercase;
-}
+.logo-top{display:block; width:132px; margin:0 0 30px}
+.logo-top img{width:100%; display:block}
 
 .eyebrow{
-  display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:16px;
-  padding-bottom:6px;border-bottom:1px solid rgba(200,169,106,.35);
+  display:inline-block;font-size:10px;font-weight:500;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold-pale);margin-bottom:15px;
 }
 h1{
   font-size:clamp(29px,8.4vw,38px); font-weight:600; line-height:1.14;
-  letter-spacing:-.02em; margin-bottom:18px;
+  letter-spacing:-.02em; margin-bottom:17px;
 }
 h1 em{font-style:normal;color:var(--gold-light)}
 .hero p.sub{
-  font-size:15px; font-weight:300; line-height:1.65;
-  color:rgba(245,239,230,.82); max-width:420px; margin-bottom:30px;
+  font-size:14.5px; font-weight:300; line-height:1.65;
+  color:rgba(245,239,230,.78); max-width:420px; margin-bottom:28px;
 }
 
 .btn{
   display:flex;align-items:center;justify-content:center;gap:9px;
-  width:100%; padding:17px 20px; border:none; border-radius:9px;
+  width:100%; padding:17px 20px; border:none; border-radius:var(--r);
   font-family:inherit; font-size:15px; font-weight:600; letter-spacing:.01em;
   cursor:pointer; text-decoration:none; transition:transform .18s,box-shadow .18s,opacity .18s;
 }
 .btn-gold{
-  background:linear-gradient(135deg,var(--gold-light),var(--gold));
-  color:var(--navy-deep); box-shadow:0 8px 26px rgba(200,169,106,.28);
+  background:var(--gold); color:#fff; box-shadow:0 8px 26px rgba(197,144,72,.26);
 }
 .btn-gold:active{transform:scale(.985)}
 .btn-ghost{
-  background:transparent;color:var(--cream);border:1px solid rgba(245,239,230,.28);
-  margin-top:11px;font-weight:400;font-size:14px;
+  background:transparent;color:var(--cream);border:1px solid rgba(245,239,230,.26);
+  margin-top:10px;font-weight:400;font-size:13.5px;
 }
 .hero .micro{
-  font-size:11.5px;color:rgba(245,239,230,.5);text-align:center;
-  margin-top:14px;letter-spacing:.02em;
+  font-size:11px;color:rgba(245,239,230,.45);text-align:center;
+  margin:13px 0 30px;letter-spacing:.03em;
 }
 
 /* ---------- PROVA ---------- */
 .proof{
   background:var(--navy-deep); color:var(--cream);
-  padding:30px 0 34px; border-top:1px solid rgba(200,169,106,.14);
+  padding:28px 0 30px; border-top:1px solid rgba(197,144,72,.24);
 }
-.proof-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
-.proof-item{padding:6px 2px;position:relative}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.proof-item{padding:4px 2px;position:relative}
 .proof-item + .proof-item::before{
-  content:'';position:absolute;left:0;top:14%;height:72%;width:1px;
-  background:rgba(245,239,230,.13);
+  content:'';position:absolute;left:0;top:16%;height:68%;width:1px;
+  background:rgba(197,144,72,.30);
 }
 .proof-num{
-  font-size:25px;font-weight:600;color:var(--gold-light);
+  font-size:24px;font-weight:600;color:var(--gold-light);
   letter-spacing:-.02em;line-height:1.1;display:block;
 }
 .proof-label{
-  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(245,239,230,.52);margin-top:6px;display:block;line-height:1.35;
+  font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+  color:rgba(245,239,230,.48);margin-top:6px;display:block;line-height:1.4;
 }
 .proof-note{
-  font-size:9.5px;color:rgba(245,239,230,.32);text-align:center;
-  margin-top:18px;letter-spacing:.02em;
+  font-size:9px;color:rgba(245,239,230,.28);text-align:center;
+  margin-top:16px;letter-spacing:.05em;
 }
 
 /* ---------- SEÇÕES ---------- */
-section{padding:54px 0}
-section.tight{padding:44px 0}
+section{padding:50px 0}
+section.tight{padding:40px 0}
+
+.div-arc{
+  display:flex; align-items:center; justify-content:center;
+  gap:12px; margin:0 auto 30px; max-width:190px; opacity:.75;
+}
+.div-arc span{height:1px;background:var(--cream-line);flex:1}
+.div-arc img{width:54px;display:block}
+
 .kicker{
-  font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:13px;
+  font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
 }
 h2{
-  font-size:clamp(23px,6.4vw,28px);font-weight:600;line-height:1.2;
-  letter-spacing:-.015em;margin-bottom:15px;
+  font-size:clamp(22px,6.2vw,27px);font-weight:600;line-height:1.2;
+  letter-spacing:-.015em;margin-bottom:14px;
 }
-.lead{font-size:14.5px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:26px}
+.lead{font-size:14px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:24px}
 
-/* cartões de insight */
 .card{
-  background:#fff;border-radius:12px;padding:22px 21px;margin-bottom:13px;
-  border:1px solid var(--line);box-shadow:0 2px 14px rgba(14,42,71,.045);
+  background:#fff;border-radius:var(--r);padding:21px 20px;margin-bottom:11px;
+  border:1px solid var(--line);border-left:2px solid var(--gold);
 }
 .card .num{
-  font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--gold);
-  margin-bottom:9px;display:block;
+  font-size:9.5px;font-weight:700;letter-spacing:.20em;color:var(--gold);
+  margin-bottom:8px;display:block;
 }
-.card h3{font-size:16px;font-weight:600;line-height:1.35;margin-bottom:8px;letter-spacing:-.01em}
-.card p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.65}
+.card h3{font-size:15.5px;font-weight:600;line-height:1.38;margin-bottom:8px;letter-spacing:-.01em}
+.card p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.65}
 .card .stat{
-  display:inline-block;margin-top:13px;padding:5px 11px;border-radius:5px;
-  background:var(--cream-dim);font-size:11.5px;font-weight:500;color:var(--navy);
+  display:inline-block;margin-top:12px;padding:4px 10px;
+  background:var(--cream-dim);font-size:11px;font-weight:500;color:var(--navy);
+  letter-spacing:.02em;
 }
 
-/* incluído */
-.incl{background:var(--navy);color:var(--cream);padding:52px 0}
+.incl{position:relative;background:var(--navy);color:var(--cream);padding:50px 0 46px;overflow:hidden}
+.incl .arcbg{position:absolute;bottom:-30px;left:-160px;width:400px;opacity:.16;pointer-events:none}
+.incl .in{position:relative;z-index:2}
 .incl h2{color:var(--cream)}
-.incl .lead{color:rgba(245,239,230,.7)}
+.incl .lead{color:rgba(245,239,230,.66)}
 .incl-list{list-style:none}
 .incl-list li{
-  display:flex;gap:14px;padding:15px 0;
-  border-bottom:1px solid rgba(245,239,230,.11);font-size:14px;font-weight:300;
-  color:rgba(245,239,230,.9);line-height:1.55;
+  display:flex;gap:13px;padding:14px 0;
+  border-bottom:1px solid rgba(197,144,72,.20);font-size:13.5px;font-weight:300;
+  color:rgba(245,239,230,.88);line-height:1.55;
 }
 .incl-list li:last-child{border-bottom:none}
 .incl-list .tick{
-  flex:0 0 19px;height:19px;border-radius:50%;border:1px solid var(--gold);
+  flex:0 0 17px;height:17px;border:1px solid var(--gold);
   display:flex;align-items:center;justify-content:center;
-  margin-top:2px;color:var(--gold);font-size:10.5px;
+  margin-top:2px;color:var(--gold);font-size:9.5px;
 }
 .incl-list strong{font-weight:600;color:var(--cream)}
 
-/* três perguntas */
-.q{
-  border-left:2px solid var(--gold);padding:2px 0 2px 17px;margin-bottom:24px;
-}
-.q .qn{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700;display:block;margin-bottom:6px}
-.q h3{font-size:15.5px;font-weight:600;line-height:1.4;margin-bottom:6px}
-.q p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.6}
+.q{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin-bottom:22px}
+.q .qn{font-size:9.5px;letter-spacing:.20em;color:var(--gold);font-weight:700;display:block;margin-bottom:5px}
+.q h3{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:5px}
+.q p{font-size:12.5px;font-weight:300;color:var(--muted);line-height:1.6}
 
-/* ---------- FORM ---------- */
+.formsec{background:var(--cream-dim);padding:44px 0 52px}
 .formula{
-  background:#fff;border-radius:14px;padding:28px 22px;border:1px solid var(--line);
-  box-shadow:0 10px 40px rgba(14,42,71,.07);
+  background:#fff;border-radius:var(--r);padding:26px 21px;
+  border:1px solid var(--line);border-top:2px solid var(--gold);
 }
-.formula h2{font-size:21px;margin-bottom:7px}
-.formula .lead{font-size:13.5px;margin-bottom:22px}
+.formula h2{font-size:20px;margin-bottom:6px}
+.formula .lead{font-size:13px;margin-bottom:20px}
 
-.progress{display:flex;gap:5px;margin-bottom:22px}
-.progress span{
-  height:2.5px;flex:1;background:var(--line);border-radius:2px;transition:background .3s;
-}
+.progress{display:flex;gap:4px;margin-bottom:20px}
+.progress span{height:2px;flex:1;background:var(--cream-line);transition:background .3s}
 .progress span.on{background:var(--gold)}
 
 .step{display:none}
 .step.on{display:block;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 
 .label{
-  font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:12px;display:block;
+  font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:11px;display:block;
 }
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .opts.one{grid-template-columns:1fr}
 .opt{
-  padding:13px 12px;border:1px solid var(--line);border-radius:8px;background:var(--cream);
-  font-family:inherit;font-size:13.5px;font-weight:400;color:var(--ink);
-  cursor:pointer;text-align:left;transition:all .15s;line-height:1.3;
+  padding:13px 12px;border:1px solid var(--cream-line);border-radius:var(--r);
+  background:var(--cream); font-family:inherit;font-size:13px;font-weight:400;
+  color:var(--ink); cursor:pointer;text-align:left;transition:all .15s;line-height:1.3;
 }
-.opt:active{transform:scale(.98)}
+.opt:active{transform:scale(.985)}
 .opt.sel{
   background:var(--navy);color:var(--cream);border-color:var(--navy);
-  font-weight:500;box-shadow:0 4px 14px rgba(14,42,71,.2);
+  font-weight:500;
 }
-.nav-row{display:flex;gap:9px;margin-top:20px}
+.nav-row{display:flex;gap:8px;margin-top:18px}
 .back{
-  flex:0 0 44px;background:var(--cream-dim);border:none;border-radius:8px;
-  font-family:inherit;font-size:16px;color:var(--muted);cursor:pointer;
+  flex:0 0 42px;background:var(--cream-dim);border:1px solid var(--cream-line);
+  border-radius:var(--r);font-family:inherit;font-size:15px;color:var(--muted);cursor:pointer;
 }
 .next{flex:1}
 
-.final-note{
-  font-size:11.5px;color:var(--muted);text-align:center;margin-top:15px;line-height:1.5;
-}
+.final-note{font-size:11px;color:var(--muted);text-align:center;margin-top:13px;line-height:1.55}
 .recap{
-  background:var(--cream);border-radius:8px;padding:14px 15px;margin-top:16px;
-  font-size:12.5px;color:var(--muted);line-height:1.6;border:1px solid var(--line);
+  background:var(--cream);padding:13px 14px;margin-top:14px;
+  font-size:12px;color:var(--muted);line-height:1.6;border-left:2px solid var(--gold);
 }
 .recap b{color:var(--ink);font-weight:600}
 
-/* ---------- FOOTER ---------- */
-footer{
-  background:var(--navy-deep);color:rgba(245,239,230,.6);
-  padding:34px 0 40px;font-size:11.5px;line-height:1.75;text-align:center;
-}
-footer .fmark{font-size:13px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:14px}
-footer a{color:rgba(245,239,230,.75);text-decoration:none}
+footer{background:var(--cream);color:var(--muted);padding:38px 0 34px;text-align:center;border-top:1px solid var(--cream-line)}
+footer .fwrap{font-size:11px;line-height:1.8}
+footer a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
 .disclaimer{
-  margin-top:18px;padding-top:16px;border-top:1px solid rgba(245,239,230,.1);
-  font-size:10px;color:rgba(245,239,230,.38);line-height:1.6;text-align:left;
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--cream-line);
+  font-size:9.5px;color:#8B8578;line-height:1.65;text-align:left;
 }
 </style>
 </head>
 <body>
 
-<!-- ========== HERO ========== -->
 <header class="hero">
-  <div class="glow"></div>
   <div class="wrap hero-inner">
-    <div class="brand">
-      <div class="mark">R</div>
-      <div class="name">Rio Stay<small>Gestão de temporada</small></div>
-    </div>
+    <a class="logo-top" href="#conta"><img src="logo.png" alt="Rio Stay"></a>
 
     <span class="eyebrow">Rio de Janeiro</span>
     <h1>Quanto o seu imóvel<br>no Rio pode <em>render</em>?</h1>
@@ -260,9 +237,9 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
     <a href="#o-que-muda" class="btn btn-ghost">Entender como funciona</a>
     <p class="micro">Leva 40 segundos · sem cadastro</p>
   </div>
+  <img class="skyline" src="skyline.png" alt="">
 </header>
 
-<!-- ========== PROVA ========== -->
 <div class="proof">
   <div class="wrap">
     <div class="proof-grid">
@@ -275,7 +252,7 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
         <span class="proof-label">Ocupação<br>média</span>
       </div>
       <div class="proof-item">
-        <span class="proof-num">R$141<span style="font-size:15px">mil</span></span>
+        <span class="proof-num">R$141<span style="font-size:14px">mil</span></span>
         <span class="proof-label">Em reservas<br>em novembro</span>
       </div>
     </div>
@@ -283,9 +260,9 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
   </div>
 </div>
 
-<!-- ========== O QUE MUDA ========== -->
 <section id="o-que-muda">
   <div class="wrap">
+    <div class="div-arc"><span></span><img src="arco-ouro.png" alt=""><span></span></div>
     <span class="kicker">O que muda</span>
     <h2>Três coisas que a maioria<br>descobre tarde</h2>
     <p class="lead">
@@ -327,9 +304,8 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
   </div>
 </section>
 
-<!-- ========== INCLUÍDO ========== -->
 <section class="incl">
-  <div class="wrap">
+  <div class="wrap in">
     <span class="kicker">O que está incluído</span>
     <h2>Você não fala com o hóspede.<br>Nunca.</h2>
     <p class="lead">É isso que significa "a gente opera".</p>
@@ -345,9 +321,9 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
   </div>
 </section>
 
-<!-- ========== TRÊS PERGUNTAS ========== -->
 <section class="tight">
   <div class="wrap">
+    <div class="div-arc"><span></span><img src="arco-ouro.png" alt=""><span></span></div>
     <span class="kicker">Antes de decidir</span>
     <h2>Três perguntas que você<br>deveria fazer a qualquer gestora</h2>
     <p class="lead">Inclusive a nós.</p>
@@ -381,8 +357,7 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
   </div>
 </section>
 
-<!-- ========== FORM ========== -->
-<section id="conta" style="background:var(--cream-dim);padding:46px 0 54px">
+<section id="conta" class="formsec">
   <div class="wrap">
     <div class="formula">
       <h2>A conta do seu imóvel</h2>
@@ -392,7 +367,6 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
         <span class="on"></span><span></span><span></span>
       </div>
 
-      <!-- PASSO 1 -->
       <div class="step on" data-step="1">
         <span class="label">Onde fica o imóvel?</span>
         <div class="opts" id="bairros">
@@ -408,7 +382,6 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
         </div>
       </div>
 
-      <!-- PASSO 2 -->
       <div class="step" data-step="2">
         <span class="label">Quantos quartos?</span>
         <div class="opts" id="quartos">
@@ -420,7 +393,6 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
         <div class="nav-row"><button class="back" data-back>←</button></div>
       </div>
 
-      <!-- PASSO 3 -->
       <div class="step" data-step="3">
         <span class="label">Hoje ele está...</span>
         <div class="opts one" id="situacao">
@@ -429,12 +401,9 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
           <button class="opt" data-v="está vazio">Está vazio</button>
           <button class="opt" data-v="estou comprando / vou comprar">Estou comprando</button>
         </div>
-        <div class="nav-row">
-          <button class="back" data-back>←</button>
-        </div>
+        <div class="nav-row"><button class="back" data-back>←</button></div>
       </div>
 
-      <!-- PASSO FINAL -->
       <div class="step" data-step="4">
         <span class="label">Pronto</span>
         <div class="recap" id="recap"></div>
@@ -451,17 +420,14 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
   </div>
 </section>
 
-<!-- ========== FOOTER ========== -->
 <footer>
-  <div class="wrap">
-    <div class="fmark">Rio Stay</div>
+  <div class="wrap fwrap">
+    <img src="logo-escuro.png" alt="Rio Stay" style="width:104px;margin:0 auto 16px;display:block">
     <p>
       Gestão de locação por temporada · Rio de Janeiro<br>
       Leblon · Ipanema · Copacabana · Flamengo · Catete · Santa Teresa
     </p>
-    <p style="margin-top:12px">
-      <a id="wa-footer" href="#">Falar no WhatsApp</a>
-    </p>
+    <p style="margin-top:10px"><a id="wa-footer" href="#">Falar no WhatsApp</a></p>
     <p class="disclaimer">
       Os números de ocupação e receita apresentados se referem à carteira operada pela
       Rio Stay em novembro de 2026 e não constituem previsão de resultado para outros
@@ -485,8 +451,7 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
     barras.forEach(function(b, i){ b.classList.toggle('on', i < n - 1); });
     if (n === 4) montar();
     if (n > 1) {
-      var el = document.querySelector('.formula');
-      var y = el.getBoundingClientRect().top + window.pageYOffset - 16;
+      var y = document.querySelector('.formula').getBoundingClientRect().top + window.pageYOffset - 16;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   }
@@ -498,7 +463,7 @@ footer a{color:rgba(245,239,230,.75);text-decoration:none}
       this.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
       b.classList.add('sel');
       dados[campo] = b.dataset.v;
-      setTimeout(function(){ ir(proximo); }, 180);
+      setTimeout(function(){ ir(proximo); }, 170);
     });
   }
 
