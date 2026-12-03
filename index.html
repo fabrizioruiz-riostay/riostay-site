@@ -6,7 +6,7 @@
 <title>Rio Stay — Gestão do seu imóvel no Rio de Janeiro</title>
 <meta name="description" content="Gestão completa de locação por temporada no Rio. Anúncio, precificação, limpeza, hóspede e repasse. Você recebe, a gente opera.">
 <meta property="og:title" content="Quanto o seu imóvel no Rio pode render?">
-<meta property="og:description" content="Gestão completa de temporada: 13 imóveis operados, 73% de ocupação média em novembro.">
+<meta property="og:description" content="Gestão completa de temporada no Rio: anúncio, precificação, limpeza, hóspede e repasse. Você recebe, a gente opera.">
 <meta name="theme-color" content="#01172E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,14 +40,6 @@ text-decoration:none;transition:transform .18s}
 .bgh{background:transparent;color:var(--cream);border:1px solid rgba(245,239,230,.26);
 margin-top:10px;font-weight:400;font-size:13.5px}
 .micro{font-size:11px;color:rgba(245,239,230,.45);text-align:center;margin:13px 0 30px;letter-spacing:.03em}
-.proof{background:var(--deep);color:var(--cream);padding:28px 0 30px;border-top:1px solid rgba(197,144,72,.24)}
-.pgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
-.pitem{padding:4px 2px;position:relative}
-.pitem+.pitem:before{content:'';position:absolute;left:0;top:16%;height:68%;width:1px;background:rgba(197,144,72,.3)}
-.pnum{font-size:24px;font-weight:600;color:var(--goldL);letter-spacing:-.02em;line-height:1.1;display:block}
-.plab{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(245,239,230,.48);
-margin-top:6px;display:block;line-height:1.4}
-.pnote{font-size:9px;color:rgba(245,239,230,.28);text-align:center;margin-top:16px;letter-spacing:.05em}
 section{padding:50px 0}
 .tight{padding:40px 0}
 .divarc{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 30px;max-width:190px;opacity:.8}
@@ -64,6 +56,9 @@ border:1px solid var(--line);border-left:2px solid var(--gold)}
 .card p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.65}
 .card .st{display:inline-block;margin-top:12px;padding:4px 10px;background:var(--creamD);
 font-size:11px;font-weight:500;color:var(--navy)}
+.quote{margin-top:26px;padding:26px 22px;background:var(--navy);color:var(--cream);border-radius:2px}
+.quote p{font-size:16px;font-weight:300;line-height:1.6;letter-spacing:-.01em}
+.quote b{font-weight:600;color:var(--goldL)}
 .incl{position:relative;background:var(--navy);color:var(--cream);padding:50px 0 46px;overflow:hidden}
 .incl .arcbg{top:auto;bottom:-40px;left:-150px;right:auto;opacity:.16}
 .incl .in{position:relative;z-index:2}
@@ -131,35 +126,30 @@ font-size:9.5px;color:#8B8578;line-height:1.65;text-align:left}
 <div class="sky"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="M246 234C249 234 256 231 262 229C287 222 309 221 321 228C323 229 323 229 321 228C305 224 289 225 265 231C259 233 251 235 247 235C240 236 240 236 246 234ZM210 230C203 229 197 227 181 220C147 206 123 207 90 222C83 226 77 229 77 229C75 227 103 213 113 210C119 209 121 208 122 206C123 204 124 203 125 203C127 203 127 202 127 191C127 164 126 163 119 163C117 163 116 162 115 161C113 158 112 157 109 157C107 157 104 154 104 152C105 151 108 151 113 151C126 151 130 149 131 144C132 136 138 136 139 144C140 149 145 151 159 151C169 152 168 155 159 157C158 158 156 159 155 160C154 162 153 163 150 163C144 164 144 162 144 184C143 203 143 203 145 203C147 203 148 204 149 206C149 207 151 208 152 208C156 208 170 212 187 219C218 231 226 231 257 222C285 213 302 212 322 221C327 223 326 223 319 221C301 215 283 216 259 224C235 232 224 233 210 230ZM192 217C186 216 186 216 186 175C186 135 186 135 193 131C199 126 199 126 206 130C212 135 212 134 212 143C212 145 214 146 218 148C223 151 223 151 223 185C223 214 223 218 221 218C220 218 220 214 220 187C220 170 220 155 220 154C220 153 218 151 215 150C210 147 210 147 210 141C210 136 210 136 205 132C200 129 200 129 199 174C199 209 199 219 198 219C197 219 194 218 192 217ZM319 216C311 211 305 204 298 191C286 168 280 166 270 183C261 200 253 208 240 213C224 220 224 220 224 195C224 183 224 173 225 173C233 173 234 176 234 194C234 215 233 213 244 208C252 204 260 196 267 184C280 162 287 163 300 189C306 201 311 207 321 213C329 218 328 220 319 216ZM178 213C170 210 170 155 178 150C181 148 184 146 184 146C185 146 185 162 185 180C185 199 185 215 184 215C184 215 181 214 178 213ZM209 208C200 203 201 201 210 206C217 209 220 211 217 211C216 211 213 209 209 208ZM146 206C146 205 141 205 136 205C128 205 125 205 125 206C125 207 128 207 135 207C141 207 146 206 146 206ZM141 196C141 184 138 185 137 198C136 200 136 198 136 193C136 183 134 182 134 192C133 198 133 198 133 191C133 178 130 179 130 192C130 203 130 203 136 203C141 203 141 203 141 196ZM209 199C206 197 203 195 203 194C203 193 206 194 210 197C217 200 220 202 217 202C216 202 213 200 209 199ZM209 190C206 188 203 186 203 185C203 184 216 190 217 192C219 194 216 193 209 190ZM142 171C142 163 142 158 143 159C143 163 152 162 154 158C155 156 156 155 158 155C159 155 161 155 162 154C163 153 161 153 156 153C148 153 138 151 137 150C136 149 136 149 137 149C138 149 137 142 136 141C134 139 133 142 133 147C133 151 128 153 114 153C109 153 107 153 108 154C109 155 111 155 112 155C114 155 115 156 116 158C117 161 118 161 123 161C128 161 133 165 129 167C126 168 129 178 135 182C142 187 142 188 142 171ZM209 181C205 178 199 173 204 175C208 177 217 182 217 183C219 185 216 184 209 181ZM132 174C131 171 130 168 130 168C130 168 132 170 133 173C137 180 136 181 132 174ZM210 172C201 167 201 165 210 169C214 171 217 173 217 174C219 176 216 176 210 172ZM210 163C206 161 203 159 203 158C203 157 216 163 217 165C219 167 216 167 210 163ZM210 154C206 152 203 150 203 149C203 148 216 154 217 156C219 158 216 158 210 154Z" fill="#F5EFE6"/><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#E0C894"/></svg></div>
 </header>
 
-<div class="proof"><div class="wrap">
-<div class="pgrid">
-<div class="pitem"><span class="pnum">13</span><span class="plab">Imóveis<br>operados</span></div>
-<div class="pitem"><span class="pnum">73%</span><span class="plab">Ocupação<br>média</span></div>
-<div class="pitem"><span class="pnum">R$141<span style="font-size:14px">mil</span></span><span class="plab">Em reservas<br>em novembro</span></div>
-</div>
-<p class="pnote">13 unidades operadas · novembro/2026 · Ayrton PMS</p>
-</div></div>
-
 <section id="o-que-muda"><div class="wrap">
 <div class="divarc"><span></span><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="M287 166C286 164 285 161 283 158C263 106 194 91 153 130C142 140 140 139 150 129C193 87 267 103 286 157C288 163 288 170 287 166Z" fill="#C59048"/></svg></div><span></span></div>
 <span class="kk">O que muda</span>
-<h2>Três coisas que a maioria<br>descobre tarde</h2>
-<p class="lead">Tudo aqui veio dos números reais da nossa carteira, não de estimativa de mercado.</p>
+<h2>O que separa um imóvel<br>que rende de um que dá trabalho</h2>
+<p class="lead">Não é o prédio, não é o bairro e não é a decoração. É a operação.</p>
 
 <div class="card"><span class="n">01</span>
-<h3>Não existe "melhor diária".<br>Existe a certa para o seu imóvel.</h3>
-<p>Dois imóveis nossos fecharam novembro com 93% de ocupação. Um com diária de R$ 290, outro com R$ 759. Os dois estavam certos — porque os produtos são diferentes. Aplicar a diária do vizinho no seu imóvel é o erro mais comum.</p>
-<span class="st">Mesma ocupação · diárias 2,6× diferentes</span></div>
+<h3>A diária não pode ser<br>a mesma o ano inteiro.</h3>
+<p>Janeiro e maio não valem o mesmo. Réveillon não vale o mesmo que uma terça de abril. Preço fixo erra nos dois sentidos: cobra barato quando o imóvel vende sozinho e cobra caro quando ninguém está olhando. Precificação dinâmica reajusta a diária todos os dias, por data, evento e demanda.</p>
+<span class="st">Um ajuste por dia — não um por ano</span></div>
 
 <div class="card"><span class="n">02</span>
-<h3>Ocupação alta não é<br>o mesmo que receita alta.</h3>
-<p>Um imóvel 100% ocupado a R$ 180 pode render menos, depois de limpeza e lavanderia, que o mesmo imóvel a 70% com R$ 340. Cada troca de hóspede custa. Precificar é decidir quantas trocas você aguenta no ano.</p>
-<span class="st">R$ 170 por troca de hóspede</span></div>
+<h3>Hóspede sai, outro entra<br>no mesmo dia.</h3>
+<p>Sem bloquear data para faxina, sem perder diária. Num mês com seis hospedagens, seis diárias bloqueadas para limpeza são <b>20% de ocupação a menos</b> — não por falta de reserva, por falta de operação. Quem opera bem faz a troca no mesmo dia e vende a noite que o outro perdeu.</p>
+<span class="st">6 trocas no mês · 20% da ocupação</span></div>
 
 <div class="card"><span class="n">03</span>
-<h3>A taxa da plataforma<br>sai do seu bolso.</h3>
-<p>Desde setembro de 2026 o Airbnb aplica 16% ao anfitrião no Brasil. É o dobro do que muita gente calculou na planilha. E ela incide antes de qualquer outra conta.</p>
-<span class="st">16% · desde 15/09/2026</span></div>
+<h3>Gestão profissional não é custo.<br>É investimento.</h3>
+<p>Precificar errado — caro na baixa, barato na alta. Bloquear dia para limpeza. Demorar para responder o hóspede. Todas as dores de operar sozinho custam, e custam alto. Só que é um custo silencioso: não aparece em fatura nenhuma, aparece no fim do ano, quando você soma o que deixou de receber.</p>
+<span class="st">Precificação · limpeza · tempo de resposta · gestão do hóspede</span></div>
+
+<div class="quote">
+<p>É melhor ter <b>80% de um grande retorno</b> sem trabalho,<br>do que <b>100% de pouco retorno</b> e todo o trabalho.</p>
+</div>
 </div></section>
 
 <section class="incl">
@@ -210,7 +200,7 @@ font-size:9.5px;color:#8B8578;line-height:1.65;text-align:left}
 <button class="opt" data-v="Botafogo">Botafogo</button>
 <button class="opt" data-v="Catete / Laranjeiras">Catete / Laranjeiras</button>
 <button class="opt" data-v="Santa Teresa / Centro">Santa Teresa / Centro</button>
-<button class="opt" data-v="Barra / Recreio">Barra / Recreio</button>
+<button class="opt" data-v="Glória / Lapa">Glória / Lapa</button>
 <button class="opt" data-v="Outro bairro" style="grid-column:1/-1">Outro bairro</button>
 </div></div>
 
@@ -246,9 +236,9 @@ font-size:9.5px;color:#8B8578;line-height:1.65;text-align:left}
 <footer><div class="wrap fw">
 <div class="fb"><i>Rio</i> <b>Stay</b></div>
 <p>Gestão de locação por temporada · Rio de Janeiro<br>
-Leblon · Ipanema · Copacabana · Flamengo · Catete · Santa Teresa</p>
+Leblon · Ipanema · Copacabana · Flamengo · Catete · Santa Teresa · Glória · Lapa</p>
 <p style="margin-top:10px"><a id="wa-footer" href="#">Falar no WhatsApp</a></p>
-<p class="disc">Os números de ocupação e receita apresentados se referem à carteira operada pela Rio Stay em novembro de 2026 e não constituem previsão de resultado para outros imóveis. Desempenho varia por localização, produto, sazonalidade e regulamento do condomínio. Nenhuma garantia de receita é oferecida.</p>
+<p class="disc">A Rio Stay não garante receita, ocupação ou diária: o desempenho de um imóvel varia por localização, produto, sazonalidade, concorrência e regulamento do condomínio. Os exemplos citados nesta página descrevem situações de operação e não são promessa de resultado.</p>
 </div></footer>
 
 <script>
