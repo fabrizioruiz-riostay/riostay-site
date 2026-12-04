@@ -92,6 +92,10 @@ margin-bottom:11px;display:block}
 .opt{padding:13px 12px;border:1px solid var(--line2);border-radius:2px;background:var(--cream);
 font-family:inherit;font-size:13px;color:var(--navy);cursor:pointer;text-align:left;transition:all .15s;line-height:1.3}
 .opt.sel{background:var(--navy);color:var(--cream);border-color:var(--navy);font-weight:500}
+.inp{width:100%;padding:13px 12px;margin-bottom:8px;border:1px solid var(--line2);border-radius:2px;
+background:var(--cream);font-family:inherit;font-size:13px;color:var(--navy)}
+.inp:focus{outline:none;border-color:var(--gold);background:#fff}
+.inp::placeholder{color:#9AA5AF}
 .navr{display:flex;gap:8px;margin-top:18px}
 .back{flex:0 0 42px;background:var(--creamD);border:1px solid var(--line2);border-radius:2px;
 font-family:inherit;font-size:15px;color:var(--muted);cursor:pointer}
@@ -225,8 +229,11 @@ font-size:9.5px;color:#8B8578;line-height:1.65;text-align:left}
 <div class="navr"><button class="back" data-back>←</button></div></div>
 
 <div class="step" data-step="4">
-<span class="lab">Pronto</span>
-<div class="recap" id="recap"></div>
+<span class="lab">Quer que a gente te chame?</span>
+<p class="lead" style="margin-bottom:14px">Opcional. Se preencher, a gente já separa seu atendimento.</p>
+<input class="inp" id="nome" type="text" placeholder="Seu nome" autocomplete="name">
+<input class="inp" id="zap" type="tel" placeholder="WhatsApp com DDD" autocomplete="tel" inputmode="tel">
+<div class="recap" id="recap" style="margin-top:14px"></div>
 <div class="navr"><button class="back" data-back>←</button>
 <a class="btn bg nx" id="send" href="#">Abrir no WhatsApp</a></div>
 <p class="fnote">Abre o WhatsApp da Rio Stay com sua resposta já escrita.<br>Você pode editar antes de enviar.</p>
@@ -243,7 +250,8 @@ Leblon · Ipanema · Copacabana · Flamengo · Catete · Santa Teresa · Glória
 
 <script>
 (function(){
-var FONE='5521981040799',d={bairro:'',quartos:'',situacao:''},atual=1;
+var FONE='5521981040799',d={bairro:'',quartos:'',situacao:'',nome:'',whatsapp:''},atual=1;
+var ENDPOINT='';  /* URL do Apps Script — colar quando o Fabrizio enviar */
 var passos=document.querySelectorAll('.step'),barras=document.querySelectorAll('.prog span');
 function ir(n){atual=n;
 passos.forEach(function(s,i){s.classList.toggle('on',i===n-1)});
@@ -260,12 +268,29 @@ setTimeout(function(){ir(prox)},170);});}
 ligar('bairros','bairro',2);ligar('quartos','quartos',3);ligar('situacao','situacao',4);
 document.querySelectorAll('[data-back]').forEach(function(b){
 b.addEventListener('click',function(){ir(atual-1)});});
+function enviar(){
+if(!ENDPOINT) return;
+try{
+var fd=new FormData();
+fd.append('nome',d.nome); fd.append('whatsapp',d.whatsapp);
+fd.append('bairro',d.bairro); fd.append('quartos',d.quartos);
+fd.append('situacao',d.situacao); fd.append('origem','Site');
+fetch(ENDPOINT,{method:'POST',body:fd,mode:'no-cors'}).catch(function(){});
+}catch(e){}
+}
 function montar(){
 var txt='Olá! Vi o site da Rio Stay e quero a conta do meu imóvel.\n\n'
++(d.nome?('· Nome: '+d.nome+'\n'):'')
 +'· Bairro: '+d.bairro+'\n· Tipo: '+d.quartos+'\n· Situação: '+d.situacao
 +'\n\nPode me dizer quanto ele pode render por mês?';
 document.getElementById('recap').innerHTML='<b>'+d.bairro+'</b><br>'+d.quartos+' · '+d.situacao;
-document.getElementById('send').href='https://wa.me/'+FONE+'?text='+encodeURIComponent(txt);}
+document.getElementById('send').href='https://wa.me/'+FONE+'?text='+encodeURIComponent(txt);
+document.getElementById('send').addEventListener('click',enviar,{once:true});}
+['nome','zap'].forEach(function(id){
+var el=document.getElementById(id);
+if(el) el.addEventListener('input',function(){
+  if(id==='nome') d.nome=el.value; else d.whatsapp=el.value;});
+});
 document.getElementById('wa-footer').href='https://wa.me/'+FONE+'?text='+
 encodeURIComponent('Olá! Vi o site da Rio Stay e quero saber sobre gestão do meu imóvel.');
 })();
